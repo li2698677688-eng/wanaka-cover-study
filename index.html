@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>游戏截图到游戏封面 · Wanaka Studio 设计手记</title>
+  <meta name="description" content="对照七款游戏的截图和生成封面，回看四轮提示词修改，复制无标题封面模板和场景示例。">
+  <meta property="og:title" content="游戏截图到游戏封面 · Wanaka Studio 设计手记">
+  <meta property="og:image" content="https://li2698677688-eng.github.io/wanaka-cover-study/images/fishing.webp">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="preload" href="display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="split" viewBox="0 0 24 24"><rect x="2" y="5" width="8" height="14" rx="1.5"/><rect x="14" y="5" width="8" height="14" rx="1.5"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M9 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5m6 0h5a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-5"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M4 10V4h6M4 14v6h6m4-16h6v6m-6 10h6v-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+<a class="skip" href="#compare">跳至封面对比</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#compare" aria-label="Wanaka 设计手记，返回封面对比"><img src="images/wanaka.svg" width="118" height="18" alt="Wanaka"><span>设计手记</span></a>
+    <nav aria-label="页面导航">
+      <a href="#compare" aria-current="location">封面对比</a>
+      <a href="#process">修改过程</a>
+      <a href="#prompt">最终提示词</a>
+    </nav>
+    <a class="pill" href="wanaka-prompts.zip" download><svg><use href="#download"/></svg>下载提示词</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="compare" aria-labelledby="main-title">
+    <div class="intro">
+      <div>
+        <h1 id="main-title">游戏截图<span class="sr">到</span><svg aria-hidden="true" viewBox="0 0 112 58"><path fill="currentColor" d="M3 24h9l-3 10H0zm16 0h11l-3 10H16zm19 0h50L69 5h15l25 24-25 24H69l19-19H35z"/></svg>游戏封面</h1>
+        <p>怎样保留游戏的原貌，又让人一眼看懂怎么玩？</p>
+      </div>
+      <div class="modes" role="group" aria-label="对比方式">
+        <button id="pair" aria-pressed="true"><svg><use href="#split"/></svg>双图</button>
+        <button id="slide" aria-pressed="false"><svg><use href="#drag"/></svg>滑动</button>
+      </div>
+    </div>
+    <div id="stage" class="stage">
+      <button class="picture original" id="before"><img src="images/fishing-before.webp" alt="码头钓鱼原始截图" fetchpriority="high">
+        <span class="tag">原始截图</span><span class="zoom"><svg><use href="#open"/></svg></span>
+      </button>
+      <button class="picture result" id="after"><img src="images/fishing.webp" alt="码头钓鱼生成封面" fetchpriority="high">
+        <span class="tag">生成封面</span><span class="zoom"><svg><use href="#open"/></svg></span>
+      </button>
+      <input hidden type="range" min="0" max="100" value="50" id="range" aria-label="左右拖动，调整原始截图的可见比例">
+      <div hidden id="handle"><svg><use href="#grip"/></svg></div>
+    </div>
+    <div class="caption">
+      <div aria-live="polite" aria-atomic="true"><h2 id="case-name">码头钓鱼</h2><p id="case-description"></p></div>
+      <div class="arrows">
+        <button id="prev" class="circle" aria-label="上一组"><svg class="reverse"><use href="#arrow"/></svg></button>
+        <span id="count"></span>
+        <button id="next" class="circle" aria-label="下一组"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div id="reel" aria-label="选择游戏" role="group"></div>
+    <a href="#prompt" id="scene-link" class="link">查看这张封面的提示词 <svg><use href="#arrow"/></svg></a>
+    <noscript>开启 JavaScript 后可切换对比案例，也可以直接<a href="prompts/template.txt">阅读通用提示词</a>。</noscript>
+  </section>
+
+  <section class="wrap chapter" id="process" aria-labelledby="process-title">
+    <h2 id="process-title">修改过程</h2>
+    <p class="lead">从「少一点 AI 味」开始，我们试了四轮。最有用的改动，是把玩家正在做的事和眼前的目标写清楚。</p>
+    <div class="rounds" role="group" aria-label="查看不同轮次"></div>
+    <article id="round" aria-live="polite"></article>
+  </section>
+
+  <section class="wrap chapter" id="prompt" aria-labelledby="prompt-title">
+    <h2 id="prompt-title">最终提示词</h2>
+    <p class="lead">上传游戏截图，把 <code>{{scene}}</code> 换成具体的场景说明。可以先选一款游戏，看看我们怎么写主体、目标和机位。</p>
+    <div class="prompt-layout">
+      <div class="prompt-side">
+        <label for="version">提示词版本</label>
+        <select id="version"><option value="template">通用模板</option></select>
+        <img id="preview" src="images/fishing-thumb.webp" alt="" hidden>
+        <p id="hint"></p>
+        <p class="meta">GPT Image 2 · 1536 × 864 · low</p>
+        <p class="notes">测试时逐张填写了场景说明。图片展示的是设计取舍，尚未验证点击率。</p>
+      </div>
+      <div class="prompt-body">
+        <div class="tools">
+          <a href="prompts/template.txt" download id="text-download"><svg><use href="#download"/></svg>下载 TXT</a>
+          <button id="copy-text" aria-live="polite" class="pill" disabled><svg><use href="#copy"/></svg><span>复制提示词</span></button>
+        </div>
+        <p id="text" lang="en" tabindex="0"></p>
+        <div id="status" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Wanaka Studio　/　游戏封面设计手记</span><a href="#compare">回到顶部 <svg><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="viewer-title">
+  <div class="dialog-bar"><div id="viewer-title"></div><a id="save-image" download><svg><use href="#download"/></svg>下载图片</a><button class="circle" id="close" aria-label="关闭大图"><svg><use href="#x"/></svg></button></div>
+  <img id="full" src="images/fishing.webp" alt="">
+  <div class="dialog-buttons"><button id="view-prev"><svg class="reverse"><use href="#arrow"/></svg><span></span></button><button id="view-next"><span></span><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body>
+</html>
