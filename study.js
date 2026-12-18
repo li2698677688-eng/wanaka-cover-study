@@ -14,23 +14,51 @@ const games = [
   ['horror','暗夜来客','只留一小片光，让人看清正在逼近的脸和向前迈出的脚。大片黑暗保留了原作的压迫感。',[4,0],'原版能看到脚下的木地板。改版把光收窄，来客的脸和迈出的那只脚更显眼。'],
   ['school','校园重聚','移开大标题，让前排两位同学相对而立。身后的长桌和灯串交代了这场重聚。',[4,0],'原版让同学们面向镜头站成一排。改版让前排两人转向彼此，像是刚认出老同学。']
 ];
+const seventhNotes = {
+  "arena": "一道阳光从云层间落在场地标线上。掩体压在暗处，枪口的火光就更显眼了。",
+  "screws": "侧光照亮了螺纹，木片边缘也翘了起来。看看螺钉和木片之间的缝隙。",
+  "clock": "光线斜穿过表盘，钟顶的影子投在墙上。两根指针在十二点重合，房间里会发生什么？",
+  "boxing": "出拳的手臂带着一道短短的红影。闪光集中在拳套碰上护手的地方，格挡那一瞬更清楚。",
+  "desert": "沿着蓝色光束看向头车。炮火击中装甲的火花和车队后方的扬尘，交代了谁在进攻、谁在防守。",
+  "portals": "小猫伸手触碰蓝门，地上的冷暖反光把它和另一侧的橙门连在了一起。",
+  "fishing": "鱼跃出水面，鱼竿弯成弓形，木板从小猫脚下裂开。三个细节让人看出这一竿有多重。",
+  "race": "选手的轮廓保持清晰，身后的看台横向模糊。脚边的扬尘让人看见蹬地发力的瞬间。",
+  "sling": "从木叉之间看过去，弹丸的金色尾迹一直延伸到靶心。画面停在击中的瞬间。",
+  "snow": "店里的暖光映在湿漉漉的路面上。顺着这片倒影，视线从街角移向门口。",
+  "pub": "啤酒顺着杯壁流下，泡沫离倾斜的杯沿只剩一点空隙。再等一秒会溢出来吗？",
+  "horror": "地板的木纹一直延伸到来客脚下，他的影子却已经伸到了眼前。",
+  "school": "一个人刚抬手打招呼，另一个人转过身来。夕阳穿过两人之间的空隙，把影子拉得很长。"
+};
 const rounds = [
   ['减弱特效','收敛光效，海报味还在','同一张赛车截图，第一版要求画成精致的宣传画。第二版强调原有材质，限制光效，却仍然出现大字和火花，连前方的两位对手也消失了。少了对手，追赶的感觉反而变弱。',['kart-a','原版 · 强调宣传画质感'],['kart-b','改写版 · 限制光效和材质升级']],
   ['去掉标题','去掉大字，画面却少了一个重点','我们把测试换成百米赛跑，去掉标题、扬尘和背景虚化。方块角色更像游戏里的人物了，但镜头仍跟在身后，很难看出谁在领先、离终点还有多远。',['race-a','保留标题 · 镜头突出主角'],['race-b','去掉标题 · 还原赛道和角色']],
   ['夸张构图','笑点抢走了比赛','把镜头移到正面，试着让角色撞头、摔倒。表情和动作很醒目，却容易让人误以为游戏要躲避碰撞。我们保留了重新选机位的做法，放弃了额外编排的笑点。',['race-c','正面近景 · 两位选手撞到一起'],['race-d','贴地仰拍 · 跑步变成了跨栏']],
   ['突出玩法','把对手和终点放进同一个画面','黑猫还能反超吗？侧面的镜头同时拍到领先的对手、追赶的黑猫和右边的终点线。后来又用这套思路试了雪夜便利店。没有明确动作时，先让人看清可以走向哪里。',['race-before','原图 · 跟在选手身后'],['race-v4','第四轮 · 看得见差距和终点']],
   ['美术优化','光影细了，缩小后还能看出差别吗？','当原图里的角色只有几个方块，照着原来的比例画，封面也容易显得单薄。第五轮调整了码头的木纹和阴影，水花也更清楚了。把图缩到 240 像素宽，钓手的轮廓和动作依然很像上一轮。',['fishing-v4','第四轮 · 先交代钓手和鱼的位置'],['fishing-v5','第五轮 · 调整木纹、水花和阴影']],
-  ['造型重塑','让人一眼看出弹弓瞄准了哪里','第六轮把截图当作草稿，保留画风、配色和玩法，允许重新设计轮廓和比例。我们把直木杆改成有弧度的木叉，画清皮筋如何固定，再把绿靶放进叉口。缩到 240 像素宽，仍能看清瞄准的方向。',['sling-v5','第五轮 · 弹弓偏向画面右侧'],['sling','第六轮 · 叉臂框住绿靶']]
+  ['造型重塑','让人一眼看出弹弓瞄准了哪里','第六轮把截图当作草稿，保留画风、配色和玩法，允许重新设计轮廓和比例。我们把直木杆改成有弧度的木叉，画清皮筋如何固定，再把绿靶放进叉口。缩到 240 像素宽，仍能看清瞄准的方向。',['sling-v5','第五轮 · 弹弓偏向画面右侧'],['sling','第六轮 · 叉臂框住绿靶']],
+  ['动作与氛围','让人看出这一竿有多重','第六轮把小猫的姿势画清楚了，却丢掉了游戏里脚下的裂纹。第七轮让裂纹从双脚向外散开，再用弯曲的鱼竿和出水的鱼连起这股拉力。赛跑用扬尘表现速度，安静的房间则靠灯光和投影制造悬念。',['fishing','第六轮 · 重心落在后腿'],['fishing-v7','第七轮 · 裂纹从脚下向外延伸']]
 ];
-const baselines = {
-  0: ['-studio','对比原版封面','Studio 原版'],
-  5: ['-v5','对比上一版','第 5 轮 · 美术优化'],
-  4: ['-v4','对比第 4 轮','第 4 轮 · 突出玩法'],
-  screenshot: ['-before','对比原始截图','原始截图']
+const versionInfo = {
+  0: ['原版','Studio 原版','-studio'],
+  7: ['第 7 轮','第 7 轮 · 动作与氛围','-v7'],
+  6: ['第 6 轮','第 6 轮 · 造型重塑','-v6'],
+  5: ['第 5 轮','第 5 轮 · 美术优化','-v5'],
+  4: ['第 4 轮','第 4 轮 · 突出玩法','-v4'],
+  screenshot: ['原始截图','原始截图','-before']
 };
+// The first published version of each game keeps its original file name.
+function assetKey(game,version){
+  return game[0]+(version===game[3][0]?'':versionInfo[version][2]);
+}
+function availableVersions(game){
+  return [0,6,7,'screenshot',...game[3].filter(v=>v===5||v===4)];
+}
 const picture = id => 'images/' + id + '.webp?v=6';
 const promptPath = id => 'prompts/' + id + '.txt?v=6';
-const baseline = byId('baseline');
+const pickers = [byId('baseline'),byId('variant')];
+const promptLinks = [byId('studio-link'),byId('scene-link')];
+const query=new URLSearchParams(location.search);
+let pair=[query.get('left')||'0',query.get('right')||'7'];
 const templateFor = new Map();
 const reel = byId('reel');
 const select = byId('version');
@@ -67,14 +95,21 @@ modeButtons.forEach((b,i)=>b.onclick=()=>{
 });
 function showGame(n){
   index=(n+games.length)%games.length;
-  const [id,name,note,versions,comparisonNote]=games[index];
-  const options=[0,'screenshot',...versions.slice(1).filter(v=>v!==0)];
-  const selection=baseline.value;
-  baseline.replaceChildren(...options.map(key=>new Option(baselines[key][1],key)));
-  if(options.some(key=>String(key)===selection))baseline.value=selection;
-  const [suffix,,label]=baselines[baseline.value];
-  stage.classList.toggle('studio-pair',suffix==='-studio');
-  comparison=[[id+suffix,label],[id,versions[0]===6?'第 6 轮 · 造型重塑':baselines[4][2]]];
+  const game=games[index];
+  const [id,name,note,,comparisonNote]=game;
+  const options=availableVersions(game).map(String);
+  if(!options.includes(pair[0])||!options.includes(pair[1])||pair[0]===pair[1])pair=['0','7'];
+  comparison=pair.map((version,i)=>{
+    const picker=pickers[i];
+    picker.replaceChildren(...options.map(key=>new Option(versionInfo[key][0],key)));
+    picker.value=version;
+    const [shortLabel,title]=versionInfo[version];
+    const key=assetKey(game,version==='screenshot'?version:Number(version));
+    promptLinks[i].hidden=version==='screenshot';
+    promptLinks[i].querySelector('span').textContent='查看'+shortLabel+'提示词';
+    return [key,title];
+  });
+  stage.classList.toggle('studio-pair',pair.includes('0'));
   [previous,current].forEach((button,i)=>{
     const [src,title]=comparison[i];
     const img=button.querySelector('img');
@@ -84,7 +119,8 @@ function showGame(n){
     button.setAttribute('aria-label','放大查看'+name+title);
   });
   byId('case-name').textContent=name;
-  byId('case-description').textContent=suffix==='-studio'?comparisonNote:note;
+  byId('case-description').textContent=pair.includes('7')?seventhNotes[id]:
+    pair.includes('0')&&pair.includes(String(game[3][0]))?comparisonNote:note;
   byId('count').innerHTML='<b>'+ord(index+1)+'</b>  /  '+ord(games.length);
   pressed(reel.children,index);
   const thumb=reel.children[index];
@@ -96,24 +132,29 @@ function showGame(n){
 games.forEach(([id,name],i)=>{
   const b=document.createElement('button');
   const img=new Image();
-  img.src=picture(id+'-thumb');img.alt='';
+  img.src=picture(id+'-v7-thumb');img.alt='';
   b.append(img,name);b.onclick=()=>showGame(i);
   reel.append(b);
 });
-baseline.onchange=()=>showGame(index);
-for(const [version,title] of [[6,'造型重塑'],[0,'Studio 原版'],[5,'美术优化'],[4,'突出玩法']]){
+pickers.forEach((picker,i)=>picker.onchange=()=>{
+  if(picker.value===pair[1-i])pair.reverse();
+  else pair[i]=picker.value;
+  showGame(index);
+});
+byId('swap').onclick=()=>{pair.reverse();showGame(index)};
+for(const version of [7,6,0,5,4]){
   const group=document.createElement('optgroup');
-  group.label=version===0?title:'第 '+version+' 轮 · '+title;
-  const suffix=version===0?'-studio':version===6?'':'-v'+version;
-  const template=version===0?null:'template'+suffix;
+  const [label,title,suffix]=versionInfo[version];
+  group.label=title;
+  const template=version===0?null:version===6?'template':'template'+suffix;
   if(template){
-    group.append(new Option('通用模板 · '+title,template));
+    group.append(new Option('通用模板 · '+label,template));
     templateFor.set(template,template);
   }
-  for(const [id,name,,versions] of games){
-    if(!versions.includes(version))continue;
-    const key=versions[0]===version?id:id+suffix;
-    group.append(new Option(name+' · '+title,key));
+  for(const game of games){
+    if(!availableVersions(game).includes(version))continue;
+    const key=assetKey(game,version);
+    group.append(new Option(game[1]+' · '+label,key));
     templateFor.set(key,template);
   }
   select.append(group);
@@ -126,7 +167,7 @@ reel.onkeydown=e=>{
 };
 byId('prev').onclick=()=>showGame(index-1);
 byId('next').onclick=()=>showGame(index+1);
-const requestedGame=new URLSearchParams(location.search).get('game');
+const requestedGame=query.get('game');
 showGame(Math.max(0,games.findIndex(([id])=>id===requestedGame)));
 
 function showSide(n){
@@ -198,7 +239,7 @@ async function showPrompt(id){
   const image=byId('preview');
   image.hidden=!game;
   if(game)image.src=picture(id);
-  byId('hint').textContent=!template?'Studio 根据游戏名、简介和类型生成带英文标题的封面。这里是本次生图使用的完整提示词。':game?'黄色段落是这张图单独填写的场景说明。复制后可搭配对应截图使用。':'写清玩家正在做什么、目标在哪里、从哪个角度看。第六轮还要写出哪些造型可以改，哪些特征必须保留。';
+  byId('hint').textContent=!template?'Studio 根据游戏名、简介和类型生成带英文标题的封面。这里是本次生图使用的完整提示词。':game?'黄色段落是这张图单独填写的场景说明。复制后可搭配对应截图使用。':'写清玩家正在做什么、目标在哪里、从哪个角度看。再写一个关键细节，让人看出动作的结果或场景的气氛。';
   byId('text-download').href=promptPath(id);
   copy.disabled=true;resetCopy();
   text.textContent='正在加载提示词…';
@@ -230,9 +271,8 @@ async function showPrompt(id){
   }
 }
 select.onchange=()=>showPrompt(select.value);
-byId('studio-link').onclick=()=>showPrompt(games[index][0]+'-studio');
-byId('scene-link').onclick=()=>showPrompt(games[index][0]);
-document.querySelector('nav a[href="#prompt"]').onclick=()=>showPrompt('template');
+promptLinks.forEach((link,i)=>link.onclick=()=>showPrompt(comparison[i][0]));
+document.querySelector('nav a[href="#prompt"]').onclick=()=>showPrompt('template-v7');
 copy.onclick=async()=>{
   const version=requestId;
   resetCopy();
@@ -248,7 +288,7 @@ copy.onclick=async()=>{
     statusLine.textContent='提示词已选中，请手动复制。';
   }
 };
-showPrompt('template');
+showPrompt('template-v7');
 const links=[...document.querySelectorAll('nav a')];
 function updateNav(){
   const last=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
