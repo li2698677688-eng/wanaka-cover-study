@@ -1,0 +1,15 @@
+Create finished 16:9 landscape game-store cover / promotional key art.
+
+User-supplied category: Action / Fighting
+
+Game description: Two block-built boxers fight in a dark ring. Time a punch and guard against your opponent.
+
+Use the gameplay screenshot as visual evidence. Preserve recognizable characters, silhouettes, clothing, equipment, palette, and art medium. Do not add characters, weapons, enemies, buildings, or other gameplay content absent from the reference. Use the description to understand the gameplay; it does not override the visual identity. Recompose the scene into polished key art and remove game UI, cursors, grids, and editor overlays.
+
+Genre direction: Emphasize a decisive action, readable impact, and energetic diagonals.
+
+Choose a composition suited to this game, with one dominant focal point, a readable silhouette, coherent lighting, controlled color, and clear depth. Keep the defining subject and action readable at mobile-thumbnail size. Avoid malformed anatomy and duplicated subjects.
+
+Render one English game title based on "Block 'Em Clock 'Em Stomp 'Em", once and only once. If the supplied title is already English, preserve it exactly. Otherwise, translate it naturally into English before rendering it, preserving its meaning. Do not render the original non-English title or bilingual text. Place the title in a quiet area without obscuring the defining subject or action, with lettering readable at thumbnail size.
+
+Apart from the title, render no other text, slogans, labels, buttons, logos, or watermarks. Output artwork filling the entire canvas, with no borders, product mockups, or surrounding frame.

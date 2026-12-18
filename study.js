@@ -1,12 +1,18 @@
 const byId = id => document.getElementById(id);
 const games = [
-  ['fishing','码头钓鱼','小猫蹬住码头，身体后仰。顺着弯曲的鱼竿和绷紧的线，就能看到跃出水面的鱼。'],
-  ['race','百米冲线','黑猫压低肩膀，迈开大步。前面的黄色选手即将冲线，黑猫还追得上吗？'],
-  ['sling','街头弹弓','木叉向外弯，皮筋绷紧。街对面的绿靶正好落在两根叉臂之间。'],
-  ['snow','雪夜便利店','把自行车留在暗处，让门前的暖光把视线引向货架。截图只交代了地点，没有替游戏编造任务。'],
-  ['pub','酒馆倒酒','放大倾斜的杯子，保留泡沫和杯沿之间的空隙。顾客还在等，什么时候该停手？'],
-  ['horror','暗夜来客','只留一小片光，让人看清正在逼近的脸和向前迈出的脚。大片黑暗保留了原作的压迫感。'],
-  ['school','校园重聚','移开大标题，让前排两位同学相对而立。身后的长桌和灯串交代了这场重聚。']
+  ['arena','掩体射击','让右侧的蓝色掩体挡住一部分视野。沿着枪管看过去，弹着点落在通道尽头的黑色掩体上。',[6,0],'原版把标题放在山影前。新版拉近枪身，沿枪口的方向就能看到远处的弹着点。'],
+  ['screws','彩钉解谜','把木板拼件拉近，露出中心螺钉下的几圈螺纹。第一步该拧哪一颗？',[6,0],'原版给左侧的标题留出空间。新版把拼件放大，中心螺钉露出几圈螺纹，提示下一步可以拧动它。'],
+  ['clock','午夜座钟','镜头向上仰，暖光落在接近十二点的表盘上。原图只给了一个房间，悬念就留在两根指针之间。',[6,0],'原版用远景交代房间。新版仰拍钟面，视线集中在快要重合的两根指针上。'],
+  ['boxing','擂台对决','左边的直拳刚碰上对手举起的拳套。两人之间留出空隙，让出拳和格挡都看得清。',[6,0],'原版用粉色闪光强调击中瞬间。新版让拳套和手臂的轮廓分开，能看清谁在出拳、谁在格挡。'],
+  ['desert','沙漠攻防','红色车队沿公路逼近，右上方的炮塔正击中头车。一道蓝光把攻守双方连在一起。',[6,0],'原版把战场铺满画面。新版拉开炮塔与车队的距离，一道蓝光把炮口和头车连起来。'],
+  ['portals','双向传送门','小猫正向蓝门迈步。两扇门里都能看到角落的木桶，提示玩家它们通向同一个房间。',[6,0],'原版的小猫站在两扇门之间。新版让它迈向蓝门，两边都露出同一个木桶。'],
+  ['fishing','码头钓鱼','小猫蹬住码头，身体后仰。顺着弯曲的鱼竿和绷紧的线，就能看到跃出水面的鱼。',[6,5,4]],
+  ['race','百米冲线','黑猫压低肩膀，迈开大步。前面的黄色选手即将冲线，黑猫还追得上吗？',[6,5,4]],
+  ['sling','街头弹弓','木叉向外弯，皮筋绷紧。街对面的绿靶正好落在两根叉臂之间。',[6,5,4]],
+  ['snow','雪夜便利店','把自行车留在暗处，让门前的暖光把视线引向货架。截图只交代了地点，没有替游戏编造任务。',[4]],
+  ['pub','酒馆倒酒','放大倾斜的杯子，保留泡沫和杯沿之间的空隙。顾客还在等，什么时候该停手？',[4]],
+  ['horror','暗夜来客','只留一小片光，让人看清正在逼近的脸和向前迈出的脚。大片黑暗保留了原作的压迫感。',[4]],
+  ['school','校园重聚','移开大标题，让前排两位同学相对而立。身后的长桌和灯串交代了这场重聚。',[4]]
 ];
 const rounds = [
   ['减弱特效','收敛光效，海报味还在','同一张赛车截图，第一版要求画成精致的宣传画。第二版强调原有材质，限制光效，却仍然出现大字和火花，连前方的两位对手也消失了。少了对手，追赶的感觉反而变弱。',['kart-a','原版 · 强调宣传画质感'],['kart-b','改写版 · 限制光效和材质升级']],
@@ -16,7 +22,14 @@ const rounds = [
   ['美术优化','光影细了，缩小后还能看出差别吗？','当原图里的角色只有几个方块，照着原来的比例画，封面也容易显得单薄。第五轮调整了码头的木纹和阴影，水花也更清楚了。把图缩到 240 像素宽，钓手的轮廓和动作依然很像上一轮。',['fishing-v4','第四轮 · 先交代钓手和鱼的位置'],['fishing-v5','第五轮 · 调整木纹、水花和阴影']],
   ['造型重塑','让人一眼看出弹弓瞄准了哪里','第六轮把截图当作草稿，保留画风、配色和玩法，允许重新设计轮廓和比例。我们把直木杆改成有弧度的木叉，画清皮筋如何固定，再把绿靶放进叉口。缩到 240 像素宽，仍能看清瞄准的方向。',['sling-v5','第五轮 · 弹弓偏向画面右侧'],['sling','第六轮 · 叉臂框住绿靶']]
 ];
-const reshaped = new Set(['fishing','race','sling']);
+const baselines = {
+  0: ['-studio','对比原版封面','Studio 原版'],
+  5: ['-v5','对比上一版','第 5 轮 · 美术优化'],
+  4: ['-v4','对比第 4 轮','第 4 轮 · 突出玩法'],
+  screenshot: ['-before','对比原始截图','原始截图']
+};
+const choices = {studio: [0,'screenshot'], history: ['screenshot',5,4], single: ['screenshot']};
+const selected = {studio: 0, history: 'screenshot', single: 'screenshot'};
 const picture = id => 'images/' + id + '.webp?v=6';
 const promptPath = id => 'prompts/' + id + '.txt?v=6';
 const baseline = byId('baseline');
@@ -42,6 +55,10 @@ function setRatio(){
 }
 function refreshRatio(){range.value=50;setRatio()}
 range.oninput=setRatio;
+// A vertical swipe can move the native thumb before the browser takes over scrolling.
+let initialRatio;
+range.onpointerdown=()=>{initialRatio=range.value};
+range.onpointercancel=()=>{range.value=initialRatio;setRatio()};
 modeButtons.forEach((b,i)=>b.onclick=()=>{
   const slide = i===1;
   pressed(modeButtons,i);
@@ -52,12 +69,20 @@ modeButtons.forEach((b,i)=>b.onclick=()=>{
 });
 function showGame(n){
   index=(n+games.length)%games.length;
-  const [id,name,note]=games[index];
-  const updated=reshaped.has(id);
-  baseline.hidden=!updated;
-  const suffix=updated?baseline.value:'-before';
-  const labels={'-before':'原始截图','-v5':'第 5 轮 · 美术优化','-v4':'第 4 轮 · 突出玩法'};
-  comparison=[[id+suffix,labels[suffix]],[id,updated?'第 6 轮 · 造型重塑':labels['-v4']]];
+  const [id,name,note,versions,comparisonNote]=games[index];
+  const hasOriginal=versions.includes(0);
+  const group=hasOriginal?'studio':versions.includes(5)?'history':'single';
+  if(baseline.dataset.group!==group){
+    baseline.dataset.group=group;
+    baseline.replaceChildren(...choices[group].map(key=>new Option(baselines[key][1],key)));
+    baseline.value=selected[group];
+    baseline.hidden=group==='single';
+  }
+  const [suffix,,label]=baselines[baseline.value];
+  stage.classList.toggle('studio-pair',suffix==='-studio');
+  comparison=[[id+suffix,label],[id,versions[0]===6?'第 6 轮 · 造型重塑':baselines[4][2]]];
+  byId('studio-link').hidden=!hasOriginal;
+  byId('scene-link').querySelector('span').textContent=hasOriginal?'查看新版提示词':'查看这张封面的提示词';
   [previous,current].forEach((button,i)=>{
     const [src,title]=comparison[i];
     const img=button.querySelector('img');
@@ -67,7 +92,7 @@ function showGame(n){
     button.setAttribute('aria-label','放大查看'+name+title);
   });
   byId('case-name').textContent=name;
-  byId('case-description').textContent=note;
+  byId('case-description').textContent=suffix==='-studio'?comparisonNote:note;
   byId('count').innerHTML='<b>'+ord(index+1)+'</b>  /  '+ord(games.length);
   pressed(reel.children,index);
   const thumb=reel.children[index];
@@ -83,17 +108,22 @@ games.forEach(([id,name],i)=>{
   b.append(img,name);b.onclick=()=>showGame(i);
   reel.append(b);
 });
-baseline.onchange=()=>showGame(index);
-for(const [version,title] of [[6,'造型重塑'],[5,'美术优化'],[4,'突出玩法']]){
+baseline.onchange=()=>{
+  selected[baseline.dataset.group]=baseline.value;
+  showGame(index);
+};
+for(const [version,title] of [[6,'造型重塑'],[0,'Studio 原版'],[5,'美术优化'],[4,'突出玩法']]){
   const group=document.createElement('optgroup');
-  group.label='第 '+version+' 轮 · '+title;
-  const suffix=version===6?'':'-v'+version;
-  const template='template'+suffix;
-  group.append(new Option('通用模板 · '+title,template));
-  templateFor.set(template,template);
-  for(const [id,name] of games){
-    if(version!==4&&!reshaped.has(id))continue;
-    const key=reshaped.has(id)?id+suffix:id;
+  group.label=version===0?title:'第 '+version+' 轮 · '+title;
+  const suffix=version===0?'-studio':version===6?'':'-v'+version;
+  const template=version===0?null:'template'+suffix;
+  if(template){
+    group.append(new Option('通用模板 · '+title,template));
+    templateFor.set(template,template);
+  }
+  for(const [id,name,,versions] of games){
+    if(!versions.includes(version))continue;
+    const key=versions[0]===version?id:id+suffix;
     group.append(new Option(name+' · '+title,key));
     templateFor.set(key,template);
   }
@@ -178,12 +208,12 @@ async function showPrompt(id){
   const image=byId('preview');
   image.hidden=!game;
   if(game)image.src=picture(id);
-  byId('hint').textContent=game?'黄色段落是这张图单独填写的场景说明。复制后可搭配对应截图使用。':'写清玩家正在做什么、目标在哪里、从哪个角度看。第六轮还要写出哪些造型可以改，哪些特征必须保留。';
+  byId('hint').textContent=!template?'Studio 根据游戏名、简介和类型生成带英文标题的封面。这里是本次生图使用的完整提示词。':game?'黄色段落是这张图单独填写的场景说明。复制后可搭配对应截图使用。':'写清玩家正在做什么、目标在哪里、从哪个角度看。第六轮还要写出哪些造型可以改，哪些特征必须保留。';
   byId('text-download').href=promptPath(id);
   copy.disabled=true;resetCopy();
   text.textContent='正在加载提示词…';
   try{
-    for(const name of new Set([template,id])){
+    for(const name of new Set([template,id].filter(Boolean))){
       if(!cache.has(name)){
         const response=await fetch(promptPath(name));
         if(!response.ok)throw Error();
@@ -192,10 +222,14 @@ async function showPrompt(id){
     }
     if(version!==requestId)return;
     raw=cache.get(id);
-    const [start,end]=cache.get(template).split('{{scene}}');
-    const highlight=document.createElement('mark');
-    highlight.textContent=raw.slice(start.length,raw.length-end.length);
-    text.replaceChildren(start,highlight,end);
+    if(template){
+      const [start,end]=cache.get(template).split('{{scene}}');
+      const highlight=document.createElement('mark');
+      highlight.textContent=raw.slice(start.length,raw.length-end.length);
+      text.replaceChildren(start,highlight,end);
+    }else{
+      text.textContent=raw;
+    }
     copy.disabled=false;
   }catch{
     if(version!==requestId)return;
@@ -206,6 +240,7 @@ async function showPrompt(id){
   }
 }
 select.onchange=()=>showPrompt(select.value);
+byId('studio-link').onclick=()=>showPrompt(games[index][0]+'-studio');
 byId('scene-link').onclick=()=>showPrompt(games[index][0]);
 document.querySelector('nav a[href="#prompt"]').onclick=()=>showPrompt('template');
 copy.onclick=async()=>{
