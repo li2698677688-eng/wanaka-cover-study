@@ -6,13 +6,13 @@ const games = [
   ['boxing','擂台对决','左边的直拳刚碰上对手举起的拳套。两人之间留出空隙，让出拳和格挡都看得清。',[6,0],'原版用粉色闪光强调击中瞬间。新版让拳套和手臂的轮廓分开，能看清谁在出拳、谁在格挡。'],
   ['desert','沙漠攻防','红色车队沿公路逼近，右上方的炮塔正击中头车。一道蓝光把攻守双方连在一起。',[6,0],'原版把战场铺满画面。新版拉开炮塔与车队的距离，一道蓝光把炮口和头车连起来。'],
   ['portals','双向传送门','小猫正向蓝门迈步。两扇门里都能看到角落的木桶，提示玩家它们通向同一个房间。',[6,0],'原版的小猫站在两扇门之间。新版让它迈向蓝门，两边都露出同一个木桶。'],
-  ['fishing','码头钓鱼','小猫蹬住码头，身体后仰。顺着弯曲的鱼竿和绷紧的线，就能看到跃出水面的鱼。',[6,5,4]],
-  ['race','百米冲线','黑猫压低肩膀，迈开大步。前面的黄色选手即将冲线，黑猫还追得上吗？',[6,5,4]],
-  ['sling','街头弹弓','木叉向外弯，皮筋绷紧。街对面的绿靶正好落在两根叉臂之间。',[6,5,4]],
-  ['snow','雪夜便利店','把自行车留在暗处，让门前的暖光把视线引向货架。截图只交代了地点，没有替游戏编造任务。',[4]],
-  ['pub','酒馆倒酒','放大倾斜的杯子，保留泡沫和杯沿之间的空隙。顾客还在等，什么时候该停手？',[4]],
-  ['horror','暗夜来客','只留一小片光，让人看清正在逼近的脸和向前迈出的脚。大片黑暗保留了原作的压迫感。',[4]],
-  ['school','校园重聚','移开大标题，让前排两位同学相对而立。身后的长桌和灯串交代了这场重聚。',[4]]
+  ['fishing','码头钓鱼','小猫蹬住码头，身体后仰。顺着弯曲的鱼竿和绷紧的线，就能看到跃出水面的鱼。',[6,5,4,0],'原版把夕阳和标题放在钓手上方。改版拉近镜头，能看清小猫蹬住木板、向后拉竿的动作。'],
+  ['race','百米冲线','黑猫压低肩膀，迈开大步。前面的黄色选手即将冲线，黑猫还追得上吗？',[6,5,4,0],'原版从选手身后看赛道。改版把镜头移到侧面，黑猫落后多少、离终点还有多远都看得清。'],
+  ['sling','街头弹弓','木叉向外弯，皮筋绷紧。街对面的绿靶正好落在两根叉臂之间。',[6,5,4,0],'原版从街角看向几个靶标。改版让木叉正对街对面的绿靶，瞄准的目标更清楚。'],
+  ['snow','雪夜便利店','把自行车留在暗处，让门前的暖光把视线引向货架。截图只交代了地点，没有替游戏编造任务。',[4,0],'原版把标题放在店铺左边的夜空里。改版走近店门，透过玻璃能看见一排排货架。'],
+  ['pub','酒馆倒酒','放大倾斜的杯子，保留泡沫和杯沿之间的空隙。顾客还在等，什么时候该停手？',[4,0],'原版的标题占了画面左侧。改版拉近酒杯和顾客，泡沫离杯沿还有多远一眼就能看清。'],
+  ['horror','暗夜来客','只留一小片光，让人看清正在逼近的脸和向前迈出的脚。大片黑暗保留了原作的压迫感。',[4,0],'原版能看到脚下的木地板。改版把光收窄，来客的脸和迈出的那只脚更显眼。'],
+  ['school','校园重聚','移开大标题，让前排两位同学相对而立。身后的长桌和灯串交代了这场重聚。',[4,0],'原版让同学们面向镜头站成一排。改版让前排两人转向彼此，像是刚认出老同学。']
 ];
 const rounds = [
   ['减弱特效','收敛光效，海报味还在','同一张赛车截图，第一版要求画成精致的宣传画。第二版强调原有材质，限制光效，却仍然出现大字和火花，连前方的两位对手也消失了。少了对手，追赶的感觉反而变弱。',['kart-a','原版 · 强调宣传画质感'],['kart-b','改写版 · 限制光效和材质升级']],
@@ -28,8 +28,6 @@ const baselines = {
   4: ['-v4','对比第 4 轮','第 4 轮 · 突出玩法'],
   screenshot: ['-before','对比原始截图','原始截图']
 };
-const choices = {studio: [0,'screenshot'], history: ['screenshot',5,4], single: ['screenshot']};
-const selected = {studio: 0, history: 'screenshot', single: 'screenshot'};
 const picture = id => 'images/' + id + '.webp?v=6';
 const promptPath = id => 'prompts/' + id + '.txt?v=6';
 const baseline = byId('baseline');
@@ -70,19 +68,13 @@ modeButtons.forEach((b,i)=>b.onclick=()=>{
 function showGame(n){
   index=(n+games.length)%games.length;
   const [id,name,note,versions,comparisonNote]=games[index];
-  const hasOriginal=versions.includes(0);
-  const group=hasOriginal?'studio':versions.includes(5)?'history':'single';
-  if(baseline.dataset.group!==group){
-    baseline.dataset.group=group;
-    baseline.replaceChildren(...choices[group].map(key=>new Option(baselines[key][1],key)));
-    baseline.value=selected[group];
-    baseline.hidden=group==='single';
-  }
+  const options=[0,'screenshot',...versions.slice(1).filter(v=>v!==0)];
+  const selection=baseline.value;
+  baseline.replaceChildren(...options.map(key=>new Option(baselines[key][1],key)));
+  if(options.some(key=>String(key)===selection))baseline.value=selection;
   const [suffix,,label]=baselines[baseline.value];
   stage.classList.toggle('studio-pair',suffix==='-studio');
   comparison=[[id+suffix,label],[id,versions[0]===6?'第 6 轮 · 造型重塑':baselines[4][2]]];
-  byId('studio-link').hidden=!hasOriginal;
-  byId('scene-link').querySelector('span').textContent=hasOriginal?'查看新版提示词':'查看这张封面的提示词';
   [previous,current].forEach((button,i)=>{
     const [src,title]=comparison[i];
     const img=button.querySelector('img');
@@ -108,10 +100,7 @@ games.forEach(([id,name],i)=>{
   b.append(img,name);b.onclick=()=>showGame(i);
   reel.append(b);
 });
-baseline.onchange=()=>{
-  selected[baseline.dataset.group]=baseline.value;
-  showGame(index);
-};
+baseline.onchange=()=>showGame(index);
 for(const [version,title] of [[6,'造型重塑'],[0,'Studio 原版'],[5,'美术优化'],[4,'突出玩法']]){
   const group=document.createElement('optgroup');
   group.label=version===0?title:'第 '+version+' 轮 · '+title;
@@ -137,7 +126,8 @@ reel.onkeydown=e=>{
 };
 byId('prev').onclick=()=>showGame(index-1);
 byId('next').onclick=()=>showGame(index+1);
-showGame(0);
+const requestedGame=new URLSearchParams(location.search).get('game');
+showGame(Math.max(0,games.findIndex(([id])=>id===requestedGame)));
 
 function showSide(n){
   side=n;

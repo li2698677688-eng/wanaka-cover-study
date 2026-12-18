@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
   <title>游戏截图到游戏封面 · Wanaka Studio 设计手记</title>
-  <meta name="description" content="同一张游戏截图，分别用 Studio 原版和第六轮提示词生成封面。浏览 13 组案例、六轮修改过程和完整提示词。">
+  <meta name="description" content="同一张游戏截图，分别用 Studio 原版和改版提示词生成封面。浏览 13 组案例、六轮修改过程和完整提示词。">
   <meta property="og:title" content="游戏截图到游戏封面 · Wanaka Studio 设计手记">
   <meta property="og:image" content="https://li2698677688-eng.github.io/wanaka-cover-study/images/arena.webp?v=6">
   <link rel="icon" href="images/icon.svg">
   <link rel="preload" href="display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=13">
-  <script src="study.js?v=13" defer></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="study.js?v=14" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,7 +33,7 @@
       <a href="#process">修改过程</a>
       <a href="#prompt">最终提示词</a>
     </nav>
-    <a class="pill" href="wanaka-prompts.zip?v=13" download><svg><use href="#download"/></svg>下载提示词</a>
+    <a class="pill" href="wanaka-prompts.zip?v=14" download><svg><use href="#download"/></svg>下载提示词</a>
   </div>
 </header>
 
@@ -87,7 +87,7 @@
 
   <section class="wrap chapter" id="prompt" aria-labelledby="prompt-title">
     <h2 id="prompt-title">最终提示词</h2>
-    <p class="lead">前六款游戏各用同一张截图生成两张封面。Studio 原版要求加英文标题，第六轮去掉标题，允许重设计造型。试用新版时，把 <code>{{scene}}</code> 换成自己的场景说明。</p>
+    <p class="lead">每组的两张封面都来自同一张截图。Studio 原版要求加英文标题。改版去掉标题，前 9 组用第六轮重塑造型，后 4 组用第四轮突出玩法。试用新版时，把 <code>{{scene}}</code> 换成自己的场景说明。</p>
     <div class="prompt-layout">
       <div class="prompt-side">
         <label for="version">提示词版本</label>
@@ -95,7 +95,7 @@
         <img id="preview" src="images/arena-thumb.webp?v=6" alt="" hidden>
         <p id="hint"></p>
         <p class="meta">GPT Image 2 · 1536 × 864 · low</p>
-        <p class="notes">前六组的类型和简介根据截图填写。除擂台对决和沙漠攻防外，其余四款用临时英文名。各轮生成没有固定随机种子。第六轮的弹弓图选用第二次生成的结果，靶心落在叉臂之间。尚未验证点击率。</p>
+        <p class="notes">游戏类型和简介根据截图填写。截图里没有明确游戏名时，原版使用临时英文名。各轮生成没有固定随机种子。第六轮的弹弓图选用第二次生成的结果，靶心落在叉臂之间。尚未验证点击率。</p>
       </div>
       <div class="prompt-body">
         <div class="tools">
